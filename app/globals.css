@@ -1,12 +1,15 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #050505;
-  --color-foreground: #ededed;
+  --color-background: #040706;
+  --color-foreground: #e6f2ea;
   --color-primary: #00ff66;
   --color-primary-dim: rgba(0, 255, 102, 0.2);
-  --color-surface: #111111;
-  --color-border: #333333;
+  --color-surface: #0a120e;
+  --color-border: #1f3028;
+  --color-muted: #9db3a6;
+  --color-dim: #6f8578;
+  --font-display: var(--font-doto), var(--font-jetbrains-mono), monospace;
   --font-sans: var(--font-inter), sans-serif;
   --font-mono: var(--font-jetbrains-mono), monospace;
 }
@@ -101,20 +104,173 @@ body {
   }
 }
 
-@keyframes breathe {
+@utility wrap {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 3.5rem);
+}
 
-  0%,
-  100% {
-    opacity: 1;
-    text-shadow: 0 0 10px rgba(0, 255, 102, 0.4);
-  }
+@utility section-title {
+  margin-bottom: 1.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 900;
+  line-height: 1;
+}
 
-  50% {
-    opacity: 0.6;
-    text-shadow: 0 0 2px rgba(0, 255, 102, 0.1);
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding-inline: 1.5rem;
+  border: 1px solid var(--color-primary);
+  background: var(--color-background);
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+
+  &:hover {
+    background: var(--color-primary);
+    color: #000;
   }
 }
 
-.animate-breathe {
-  animation: breathe 4s ease-in-out infinite;
+@utility btn-solid {
+  background: var(--color-primary);
+  color: #000;
+
+  &:hover {
+    background: var(--color-foreground);
+  }
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+/* Thin gaps that split the black hole into separate dots. Matches DOT in BlackHole.tsx. */
+.dot-gaps {
+  background-image:
+    linear-gradient(to right, rgb(4 7 6 / 0.55) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(4 7 6 / 0.55) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+/* Keeps the headline and text readable over the black hole. */
+.hero-shade {
+  background: linear-gradient(to top, #040706 6%, rgb(4 7 6 / 0.72) 34%, transparent 62%);
+}
+
+/* Dotted glow behind page titles, an echo of the accretion disk. */
+.horizon {
+  background: radial-gradient(circle, var(--color-primary) 1px, transparent 1.4px) 0 0 / 6px 6px;
+  opacity: 0.75;
+  mask-image: radial-gradient(ellipse 55% 100% at 82% 0%, black, transparent);
+}
+
+.cursor-block {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  margin-right: 0.6em;
+  vertical-align: -0.15em;
+  background: var(--color-primary);
+  animation: blink 1.2s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Blog posts */
+.prose-log {
+  max-width: 44rem;
+  font-size: 1.1875rem;
+  line-height: 1.75;
+
+  > * + * {
+    margin-top: 1.5rem;
+  }
+
+  h1, h2, h3 {
+    margin-top: 3rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.75rem; }
+  h3 { font-size: 1.375rem; }
+  > :first-child { margin-top: 0; }
+
+  a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  ul { list-style: disc; padding-left: 1.5rem; }
+  ol { list-style: decimal; padding-left: 1.5rem; }
+  li::marker { color: var(--color-primary); }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    color: var(--color-primary);
+  }
+
+  pre {
+    overflow-x: auto;
+    padding: 1.25rem;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .nav-energy-line::before, .nav-energy-line::after {
+    display: none;
+  }
+}
+
+/* The resume page prints as a plain black-on-white document. */
+@media print {
+  @page { margin: 14mm; }
+
+  html { font-size: 9.5px; }
+
+  body, body * {
+    color: #000 !important;
+    background: none !important;
+    border-color: #bbb !important;
+    box-shadow: none !important;
+  }
+
+  header { padding-block: 0 1.5rem !important; }
+  h1 { display: none; }
+  section { margin-top: 2rem !important; }
+  .section-title { break-after: avoid; font-family: var(--font-sans); font-size: 1.6rem; margin-bottom: 0.6rem; }
+  article, dl > div { padding-block: 0.7rem !important; break-inside: avoid; }
+  .horizon { display: none; }
+  section:not(:first-of-type) > div { break-inside: avoid; }
 }

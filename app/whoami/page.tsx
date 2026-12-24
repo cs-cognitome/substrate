@@ -1,64 +1,45 @@
-import { Terminal, Code, Shield } from "lucide-react";
-import DecipheringText from "@/components/DecipheringText";
+import type { Metadata } from "next";
+import PageHeader from "@/components/PageHeader";
+import SkillTable from "@/components/SkillTable";
 import resume from "@/content/resume.json";
 
+export const metadata: Metadata = { title: "whoami" };
+
 export default function WhoAmI() {
-  const { skills } = resume;
-  const timeline = resume.experience.map((job) => ({
-    year: job.dates.match(/\d{4}/)?.[0] ?? "",
-    role: job.role,
-    desc: `${job.organization}, ${job.dates}. ${job.context}.`,
-  }));
-
   return (
-    <div className="space-y-12 animate-in fade-in duration-700">
-      <div className="border-b border-border pb-6">
-        <h1 className="text-3xl font-mono text-primary flex items-center gap-3">
-          <Terminal /> <DecipheringText text="whoami" speed={30} />
-        </h1>
-        <p className="mt-4 text-gray-400 font-mono">
-          I am a cybersecurity researcher with a deep focus on the intersection of artificial intelligence and offensive security. I break things to understand how to build them stronger.
+    <div className="wrap pb-24">
+      <PageHeader title="whoami">
+        <p className="mt-8 max-w-4xl text-xl md:text-3xl leading-snug text-foreground text-pretty">
+          I work in IT and security, and I&apos;m studying how AI systems get attacked and how to defend them.
         </p>
-      </div>
+      </PageHeader>
 
-      <div className="space-y-6">
-        <h2 className="text-xl font-mono text-white flex items-center gap-2">
-          <Code className="text-primary" /> Technical Arsenal
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {skills.map((skillGroup, i) => (
-            <div key={i} className="p-4 border border-border/50 bg-surface rounded-lg">
-              <h3 className="text-primary font-mono text-sm mb-3">[{skillGroup.category}]</h3>
-              <div className="flex flex-wrap gap-2">
-                {skillGroup.items.map((item, j) => (
-                  <span key={j} className="px-2 py-1 bg-black border border-border text-gray-300 text-xs font-mono rounded">
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+      <section>
+        <h2 className="section-title">Technical Arsenal</h2>
+        <SkillTable skills={resume.skills} />
+      </section>
 
-      <div className="space-y-6">
-        <h2 className="text-xl font-mono text-white flex items-center gap-2">
-          <Shield className="text-primary" /> Operational History
-        </h2>
-        <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-border before:to-transparent">
-          {timeline.map((item, i) => (
-            <div key={i} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-              <div className="flex items-center justify-center w-10 h-10 rounded-full border border-primary bg-black shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-[0_0_10px_rgba(0,255,102,0.2)] z-10 text-xs font-mono text-primary">
-                {item.year.slice(-2)}&apos;
+      <section className="mt-20 md:mt-28">
+        <h2 className="section-title">Operational History</h2>
+        <ol className="relative">
+          {resume.experience.map((job, i) => (
+            <li key={job.organization} className="relative grid md:grid-cols-[17rem_1fr] gap-x-8 pl-10 md:pl-0 pb-14 last:pb-0">
+              {/* Commit graph: one node per job, joined by a line */}
+              <span aria-hidden="true" className="absolute left-[5px] md:left-[17.5rem] top-2 bottom-[-0.5rem] w-0.5 bg-primary/40 [li:last-child>&]:hidden" />
+              <span
+                aria-hidden="true"
+                className={`absolute left-0 md:left-[calc(17.5rem-5px)] top-2 size-3 ${i === 0 ? "bg-primary shadow-[0_0_18px_2px_#00ff66]" : "bg-background border-2 border-primary"}`}
+              />
+              <p className="font-mono text-sm leading-7 text-primary">{job.dates}</p>
+              <div className="md:pl-10">
+                <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">{job.role}</h3>
+                <p className="mt-2 text-lg text-foreground">{job.organization}</p>
+                <p className="text-lg text-muted">{job.context}</p>
               </div>
-              <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-lg border border-border/50 bg-surface">
-                <div className="font-mono text-primary mb-1">{item.role}</div>
-                <div className="text-sm text-gray-400">{item.desc}</div>
-              </div>
-            </div>
+            </li>
           ))}
-        </div>
-      </div>
+        </ol>
+      </section>
     </div>
   );
 }

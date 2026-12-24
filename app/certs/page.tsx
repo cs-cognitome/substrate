@@ -3,8 +3,8 @@ import path from "path";
 import CertsClient from "@/components/CertsClient";
 
 export const metadata = {
-  title: "Certifications | Minimalist Cyber-Research",
-  description: "Professional certifications across offensive security, cloud infrastructure, AI, and threat intelligence.",
+  title: "Certifications",
+  description: "Professional certifications across defensive security, cloud infrastructure, AI, and threat intelligence.",
 };
 
 export default async function CertsPage() {

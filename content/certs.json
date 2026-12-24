@@ -7,7 +7,8 @@
     "description": "Introductory course on working with Claude Code.",
     "tags": [
       "AI"
-    ]
+    ],
+    "mark": "CLAUDE\nCODE"
   },
   {
     "id": "claude-101",
@@ -17,7 +18,8 @@
     "description": "Introductory course on working with Claude.",
     "tags": [
       "AI"
-    ]
+    ],
+    "mark": "CLAUDE\n101"
   },
   {
     "id": "sc-900",
@@ -29,7 +31,8 @@
       "Microsoft",
       "Cloud",
       "Defensive"
-    ]
+    ],
+    "mark": "SC\n900"
   },
   {
     "id": "cbt-lvl1",
@@ -63,7 +66,8 @@
     "tags": [
       "Threat Intelligence",
       "Defensive"
-    ]
+    ],
+    "mark": "CTI\n101"
   },
   {
     "id": "az-900",
@@ -96,6 +100,7 @@
     "description": "Foundation-level certification in IT service management.",
     "tags": [
       "IT Service"
-    ]
+    ],
+    "mark": "ITIL\nv4"
   }
 ]

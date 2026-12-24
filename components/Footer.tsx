@@ -8,17 +8,17 @@ const links = [
 
 export default function Footer() {
   return (
-    <footer className="w-full border-t border-border/50 bg-black/80">
-      <div className="max-w-6xl mx-auto px-6 py-6 flex flex-col sm:flex-row gap-4 items-center justify-between font-mono text-xs text-gray-500">
+    <footer className="relative border-t border-border print:hidden">
+      <div className="wrap py-8 flex flex-col sm:flex-row gap-4 sm:items-center justify-between font-mono text-sm text-muted">
         <span>© {new Date().getFullYear()} {site.name || "[Your name]"}</span>
-        <div className="flex gap-6">
+        <div className="flex gap-8">
           {links.map((link) =>
             link.href ? (
-              <a key={link.label} href={link.href} className="hover:text-primary transition-colors">
+              <a key={link.label} href={link.href} className="py-2 text-foreground hover:text-primary transition-colors">
                 {link.label}
               </a>
             ) : (
-              <span key={link.label}>[{link.label}]</span>
+              <span key={link.label} className="py-2">[{link.label}]</span>
             )
           )}
         </div>

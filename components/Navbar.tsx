@@ -14,8 +14,8 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className="w-full bg-black/80 backdrop-blur-md sticky top-0 z-50">
-      <div className="max-w-6xl mx-auto px-4 md:px-6 py-3 md:py-0 md:h-16 flex flex-col md:flex-row md:items-center justify-between gap-2 md:gap-6 font-mono text-sm">
+    <nav className="w-full bg-background/85 backdrop-blur-md print:hidden sticky top-0 z-50">
+      <div className="wrap pt-3 md:py-0 md:h-16 flex flex-col md:flex-row md:items-center justify-between gap-0 md:gap-6 font-mono text-sm">
         <Link href="/" className="flex items-center gap-2 min-w-0 text-primary hover:text-primary-dim transition-colors group">
           <Terminal size={18} className="shrink-0 group-hover:animate-pulse" />
           <span className="hidden md:inline truncate">visitor@root:~$ {pathname === '/' ? '' : pathname}</span>
@@ -27,10 +27,10 @@ export default function Navbar() {
             <Link
               key={link.path}
               href={link.path}
-              className={`transition-colors font-mono text-xs md:text-sm px-1 md:px-2 py-0.5 rounded ${
+              className={`transition-colors font-mono text-[13px] md:text-sm py-2 md:px-2 ${
                 pathname?.startsWith(link.path)
-                  ? 'text-primary bg-primary/10 border border-primary/30'
-                  : 'text-gray-400 hover:text-primary'
+                  ? 'text-primary underline underline-offset-8 decoration-2'
+                  : 'text-foreground hover:text-primary'
               }`}
             >
               {link.name}

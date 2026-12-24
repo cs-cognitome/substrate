@@ -8,6 +8,7 @@ export default function DecipheringText({ text, speed = 30 }: { text: string; sp
   const animationRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const startAnimation = useCallback(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     // Clear any existing animation
     if (animationRef.current) {
       clearInterval(animationRef.current);
@@ -41,5 +42,10 @@ export default function DecipheringText({ text, speed = 30 }: { text: string; sp
     };
   }, [startAnimation]);
 
-  return <span className="font-mono whitespace-nowrap">{displayText}</span>;
+  return (
+    <span className="whitespace-nowrap">
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">{displayText}</span>
+    </span>
+  );
 }

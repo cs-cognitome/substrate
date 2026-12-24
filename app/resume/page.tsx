@@ -1,93 +1,112 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Briefcase, Code, FileText, FolderGit2, GraduationCap } from "lucide-react";
-import DecipheringText from "@/components/DecipheringText";
+import { ArrowUpRight } from "lucide-react";
+import PageHeader from "@/components/PageHeader";
+import PrintButton from "@/components/PrintButton";
+import SkillTable from "@/components/SkillTable";
+import certs from "@/content/certs.json";
 import resume from "@/content/resume.json";
 import { site } from "@/utils/site";
 
 export const metadata: Metadata = {
-  title: "Resume | AI Security Research & Engineering",
+  title: "Resume",
   description: "Experience, skills and projects across cyber security, IT support and AI.",
 };
 
-const heading = "text-xl font-mono text-white flex items-center gap-2";
-const card = "p-5 border border-border/50 bg-surface rounded-lg";
+// Colours the figures in a sentence, the way an editor highlights numbers in code.
+function Highlight({ text }: { text: string }) {
+  return text.split(/((?<!Microsoft )\b\d[\d,]*%?)/).map((part, i) =>
+    i % 2 ? <span key={i} className="font-mono text-primary">{part}</span> : part
+  );
+}
 
 export default function ResumePage() {
   return (
-    <div className="space-y-12 animate-in fade-in duration-700">
-      <div className="border-b border-border pb-6 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <h1 className="text-3xl font-mono text-primary flex items-center gap-3">
-            <FileText /> <DecipheringText text="resume" speed={30} />
-          </h1>
+    <div className="wrap pb-24">
+      <PageHeader title="resume">
+        <div className="mt-8 grid lg:grid-cols-[1fr_auto] gap-8 items-end">
+          <div className="max-w-3xl">
+            <p className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">{site.name || "[Your name]"}</p>
+            <p className="mt-3 text-lg md:text-xl leading-relaxed text-foreground text-pretty">{resume.summary}</p>
+            <p className="hidden print:block">{[site.email, site.linkedin, site.github].filter(Boolean).join(" · ")}</p>
+          </div>
           {site.resumePdf ? (
-            <a href={site.resumePdf} download className="px-4 py-2 bg-primary text-black font-mono font-bold text-sm rounded hover:bg-primary/80 transition-colors">
-              DOWNLOAD_PDF
-            </a>
+            <a href={site.resumePdf} download className="btn btn-solid print:hidden">DOWNLOAD_PDF</a>
           ) : (
-            <span className="px-4 py-2 border border-dashed border-border text-gray-500 font-mono text-sm rounded">[PDF download]</span>
+            <PrintButton />
           )}
         </div>
-        <p className="text-xl font-bold text-white">{site.name || "[Your name]"}</p>
-        <p className="text-gray-400 font-mono leading-relaxed">{resume.summary}</p>
-      </div>
+      </PageHeader>
 
-      <section className="space-y-6">
-        <h2 className={heading}><Briefcase className="text-primary" /> Experience</h2>
-        {resume.experience.map((job) => (
-          <div key={job.organization} className={card}>
-            <div className="flex flex-col sm:flex-row sm:justify-between gap-1 font-mono">
-              <h3 className="text-primary">{job.role}</h3>
-              <span className="text-gray-500 text-sm shrink-0">{job.dates}</span>
-            </div>
-            <p className="text-white mt-1">{job.organization}</p>
-            <p className="text-gray-500 text-sm">{job.context}</p>
-            <ul className="mt-4 space-y-2 list-disc pl-5 text-sm text-gray-300 marker:text-primary">
-              {job.points.map((point) => <li key={point}>{point}</li>)}
-            </ul>
-          </div>
-        ))}
-      </section>
-
-      <section className="space-y-6">
-        <h2 className={heading}><Code className="text-primary" /> Skills</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {resume.skills.map((group) => (
-            <div key={group.category} className={card}>
-              <h3 className="text-primary font-mono text-sm mb-3">[{group.category}]</h3>
-              <div className="flex flex-wrap gap-2">
-                {group.items.map((item) => (
-                  <span key={item} className="px-2 py-1 bg-black border border-border text-gray-300 text-xs font-mono rounded">{item}</span>
-                ))}
+      <section>
+        <h2 className="section-title">Experience</h2>
+        <div className="border-t border-border">
+          {resume.experience.map((job) => (
+            <article key={job.organization} className="grid md:grid-cols-[17rem_1fr] gap-x-8 gap-y-4 border-b border-border py-8 md:py-10">
+              <div>
+                <p className="font-mono text-sm leading-7 text-primary">{job.dates}</p>
+                <p className="mt-1 text-lg font-bold text-foreground">{job.organization}</p>
+                <p className="text-muted">{job.context}</p>
               </div>
-            </div>
+              <div>
+                <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">{job.role}</h3>
+                <ul className="mt-5 space-y-3 text-lg leading-relaxed text-foreground">
+                  {job.points.map((point) => (
+                    <li key={point} className="grid grid-cols-[1.5rem_1fr]">
+                      <span aria-hidden="true" className="font-mono text-dim">+</span>
+                      <span><Highlight text={point} /></span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
           ))}
         </div>
       </section>
 
-      <section className="space-y-6">
-        <h2 className={heading}><FolderGit2 className="text-primary" /> Projects</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <section className="mt-20 md:mt-28">
+        <h2 className="section-title">Skills</h2>
+        <SkillTable skills={resume.skills} />
+      </section>
+
+      <section className="mt-20 md:mt-28">
+        <h2 className="section-title">Projects</h2>
+        <div className="grid md:grid-cols-3 gap-x-10 border-t border-border">
           {resume.projects.map((project) => (
-            <div key={project.name} className={card}>
-              <h3 className="font-mono text-primary mb-2">
-                {project.href ? <a href={project.href} className="hover:underline">{project.name}</a> : project.name}
+            <div key={project.name} className="py-8 border-b md:border-b-0 border-border">
+              <h3 className="text-2xl font-bold tracking-tight text-foreground">
+                {project.href ? (
+                  <a href={project.href} className="inline-flex items-center gap-2 hover:text-primary transition-colors">
+                    {project.name} <ArrowUpRight size={22} className="text-primary" />
+                  </a>
+                ) : (
+                  project.name
+                )}
               </h3>
-              <p className="text-sm text-gray-400">{project.description}</p>
+              <p className="mt-3 text-lg leading-relaxed text-muted"><Highlight text={project.description} /></p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="space-y-6">
-        <h2 className={heading}><GraduationCap className="text-primary" /> Education & Languages</h2>
-        <div className={`${card} space-y-2 text-sm text-gray-300`}>
-          <p>{resume.education}</p>
-          <p>{resume.languages.join(" · ")}</p>
-          <p>
-            <Link href="/certs" className="text-primary font-mono hover:underline">View certifications</Link>
-          </p>
+      {/* On screen the certifications have their own page; the PDF lists them here. */}
+      <section className="hidden print:block">
+        <h2 className="section-title">Certifications</h2>
+        <div className="border-t border-border pt-3">
+          {certs.map((cert) => (
+            <p key={cert.id}>{cert.name}, {cert.date.slice(0, 4)}</p>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-20 md:mt-28">
+        <h2 className="section-title">Education & Languages</h2>
+        <div className="border-t border-border pt-8 grid md:grid-cols-[1fr_auto] gap-x-10 gap-y-6 text-lg text-foreground">
+          <div className="space-y-2">
+            <p>{resume.education}</p>
+            <p className="text-muted">{resume.languages.join(", ")}</p>
+          </div>
+          <Link href="/certs" className="btn self-start print:hidden">View certifications</Link>
         </div>
       </section>
     </div>

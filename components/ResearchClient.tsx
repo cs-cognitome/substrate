@@ -4,8 +4,7 @@ import React, { useState, useMemo } from 'react';
 import { PostMetadata } from '@/utils/getPosts';
 import ResearchFilters, { TAXONOMY } from './ResearchFilters';
 import ResearchCard from './ResearchCard';
-import { BookOpen } from 'lucide-react';
-import DecipheringText from './DecipheringText';
+import PageHeader from './PageHeader';
 
 export default function ResearchClient({ posts }: { posts: PostMetadata[] }) {
   const [activeTags, setActiveTags] = useState<string[]>([]);
@@ -45,27 +44,16 @@ export default function ResearchClient({ posts }: { posts: PostMetadata[] }) {
   };
 
   return (
-    <div className="space-y-12 animate-in fade-in duration-700">
-      <div className="pb-2">
-        <h1 className="text-3xl font-mono text-primary flex items-center gap-3">
-          <BookOpen /> <DecipheringText text="research_logs" speed={40} />
-        </h1>
-      </div>
+    <div className="wrap pb-24">
+      <PageHeader title="research_logs" />
 
-      <div className="flex flex-col lg:flex-row gap-12 items-start">
-        {/* Sidebar Filters */}
-        <div className="w-full lg:w-1/4 shrink-0 lg:sticky lg:top-24 space-y-8">
-          {/* Description */}
-          <div className="space-y-3">
-            <p className="text-primary/50 font-mono text-sm leading-relaxed">
-              Mapping the inevitable entropy of &apos;secure&apos; systems.
-            </p>
-            <p className="text-gray-500 font-mono text-sm leading-relaxed">
-              No warranties provided for the curious. Just some write-ups.
-            </p>
+      <div className="grid lg:grid-cols-[17rem_1fr] gap-x-16 gap-y-12 items-start">
+        <div className="lg:sticky lg:top-28 space-y-8">
+          <div className="space-y-3 text-lg leading-relaxed">
+            <p className="text-foreground">Mapping the inevitable entropy of &apos;secure&apos; systems.</p>
+            <p className="text-muted">No warranties provided for the curious. Just some write-ups.</p>
           </div>
-
-          <ResearchFilters 
+          <ResearchFilters
             activeTags={activeTags}
             onToggleTag={toggleTag}
             tagCounts={tagCounts}
@@ -73,35 +61,16 @@ export default function ResearchClient({ posts }: { posts: PostMetadata[] }) {
           />
         </div>
 
-        {/* Results Grid */}
-        <div className="w-full lg:w-3/4">
-          <div className="mb-6 flex justify-between items-center bg-surface/30 p-4 border border-border/50 rounded-lg">
-            <div className="font-mono text-sm text-gray-400">
-              SHOWING <span className="text-primary font-bold">{filteredPosts.length}</span> LOG{filteredPosts.length !== 1 && 'S'}
-            </div>
-            {activeTags.length > 0 && (
-              <button 
-                onClick={() => setActiveTags([])}
-                className="text-xs font-mono text-gray-500 hover:text-primary transition-colors"
-              >
-                [CLEAR_FILTERS]
-              </button>
-            )}
-          </div>
-
-          <div className="grid grid-cols-1 gap-3">
-            {filteredPosts.map((post) => (
-              <div key={post.slug} className="animate-in slide-in-from-bottom-4 duration-500">
-                <ResearchCard post={post} />
-              </div>
-            ))}
-            {filteredPosts.length === 0 && (
-              <div className="col-span-full p-12 border border-dashed border-border/50 text-center font-mono text-gray-500 rounded-xl bg-surface/50 flex flex-col items-center justify-center space-y-4">
-                <div className="text-primary/50 text-4xl">∅</div>
-                <div>NO LOGS MATCH THE SPECIFIED VECTORS.</div>
-              </div>
-            )}
-          </div>
+        <div>
+          <p aria-live="polite" className="border-b border-border pb-4 font-mono text-sm text-muted">
+            SHOWING <span className="text-primary">{filteredPosts.length}</span> LOG{filteredPosts.length !== 1 && "S"}
+          </p>
+          {filteredPosts.map((post) => (
+            <ResearchCard key={post.slug} post={post} />
+          ))}
+          {filteredPosts.length === 0 && (
+            <p className="py-20 font-mono text-muted">NO LOGS MATCH THE SPECIFIED VECTORS.</p>
+          )}
         </div>
       </div>
     </div>

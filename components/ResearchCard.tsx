@@ -1,67 +1,30 @@
-import React from 'react';
-import Link from 'next/link';
-import { Calendar, ArrowRight, FileText } from 'lucide-react';
-import { PostMetadata } from '@/utils/getPosts';
-import Image from 'next/image';
+import Link from "next/link";
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
+import { PostMetadata } from "@/utils/getPosts";
 
 export default function ResearchCard({ post }: { post: PostMetadata }) {
   return (
-    <Link href={`/research/${post.slug}`} className="block group">
-      <div className="flex flex-row items-start gap-6 px-5 py-11 border border-border/50 bg-surface rounded-xl hover:border-primary/50 hover:bg-black transition-all duration-300 relative overflow-hidden">
-
-        {/* Top glow line on hover */}
-        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/0 to-transparent group-hover:via-primary/50 transition-all duration-500" />
-
-        {/* Left: date, title, excerpt, tags */}
-        <div className="flex-1 min-w-0 flex flex-col gap-2">
-          <span className="flex items-center gap-1.5 text-xs font-mono text-gray-500">
-            <Calendar size={12} /> {post.date}
-          </span>
-
-          <h2 className="text-base font-bold text-white group-hover:text-primary transition-colors">
+    <Link href={`/research/${post.slug}`} className="group block border-b border-border py-8 md:py-10 hover:bg-surface transition-colors">
+      <div className="flex flex-col-reverse sm:flex-row gap-6 justify-between">
+        <div className="min-w-0">
+          <time className="font-mono text-sm text-primary">{post.date}</time>
+          <h2 className="mt-3 text-2xl md:text-4xl font-bold tracking-tight leading-tight text-balance text-foreground group-hover:text-primary transition-colors">
             {post.title}
           </h2>
-
-          <p className="text-gray-400 text-xs leading-relaxed line-clamp-2 font-mono">
-            {post.excerpt}
-          </p>
-
-          {post.tags && post.tags.length > 0 && (
-            <div className="flex flex-wrap gap-1.5 mt-1">
-              {post.tags.map(tag => (
-                <span
-                  key={tag}
-                  className="text-[10px] font-mono text-gray-500 bg-surface/80 border border-border/40 px-2 py-0.5 rounded-md"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          )}
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{post.excerpt}</p>
         </div>
-
-        {/* Right: image + READ_LOG */}
-        <div className="flex flex-col items-end justify-between self-stretch shrink-0">
-          {/* Cover image or placeholder */}
-          <div className="w-20 h-16 rounded-lg overflow-hidden border border-border/30 bg-black flex items-center justify-center">
-            {post.image ? (
-              <Image
-                src={post.image}
-                alt={post.title}
-                width={80}
-                height={64}
-                className="object-cover w-full h-full"
-              />
-            ) : (
-              <FileText size={20} className="text-gray-700" />
-            )}
-          </div>
-
-          {/* READ_LOG */}
-          <div className="text-primary font-mono text-xs flex items-center gap-1.5 opacity-70 group-hover:opacity-100 transition-opacity">
-            READ_LOG <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
-          </div>
-        </div>
+        {post.image && (
+          <Image src={post.image} alt="" width={176} height={132} className="w-44 h-33 object-cover shrink-0" />
+        )}
+      </div>
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 font-mono text-sm">
+        <span className="flex flex-wrap gap-x-5 gap-y-1 text-muted">
+          {post.tags?.map((tag) => <span key={tag}>#{tag}</span>)}
+        </span>
+        <span className="flex items-center gap-2 text-primary">
+          READ_LOG <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+        </span>
       </div>
     </Link>
   );
