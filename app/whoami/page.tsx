@@ -1,19 +1,14 @@
 import { Terminal, Code, Shield } from "lucide-react";
 import DecipheringText from "@/components/DecipheringText";
+import resume from "@/content/resume.json";
 
 export default function WhoAmI() {
-  const skills = [
-    { category: "Languages", items: ["Python", "Go", "TypeScript", "C/C++", "Rust"] },
-    { category: "Offensive", items: ["Metasploit", "Burp Suite", "Cobalt Strike", "Ghidra", "Nmap"] },
-    { category: "AI/ML", items: ["PyTorch", "TensorFlow", "Transformers", "LangChain"] },
-    { category: "Cloud & Infra", items: ["AWS", "Kubernetes", "Docker", "Terraform"] },
-  ];
-
-  const timeline = [
-    { year: "2026", role: "AI Security Researcher", desc: "Focusing on adversarial attacks against LLMs and secure AI deployment." },
-    { year: "2024", role: "Senior Penetration Tester", desc: "Led red team engagements for Fortune 500 financial institutions." },
-    { year: "2022", role: "Security Analyst", desc: "Threat hunting, malware analysis, and incident response." },
-  ];
+  const { skills } = resume;
+  const timeline = resume.experience.map((job) => ({
+    year: job.dates.match(/\d{4}/)?.[0] ?? "",
+    role: job.role,
+    desc: `${job.organization}, ${job.dates}. ${job.context}.`,
+  }));
 
   return (
     <div className="space-y-12 animate-in fade-in duration-700">
