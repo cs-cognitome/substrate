@@ -176,7 +176,8 @@ export default function LineArt({ rows, pattern, className = "" }: LineArtProps)
       visible = entry.isIntersecting;
       if (visible && !still && !frame) frame = requestAnimationFrame(loop);
     });
-    document.fonts.load(`200px ${font}`).catch(() => []).then(() => {
+    // Wait for the first family only: a missing fallback font would reject the whole list.
+    document.fonts.load(`200px ${font.split(",")[0]}`).catch(() => []).then(() => {
       if (stopped) return;
       sizes.observe(canvas);
       views.observe(canvas);
