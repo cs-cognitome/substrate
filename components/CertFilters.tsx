@@ -2,12 +2,15 @@ import React from 'react';
 import clsx from 'clsx';
 
 const CERT_TAXONOMY = [
+  "AI",
   "Defensive",
   "Offensive",
   "AWS",
   "Cloud",
   "Azure",
   "Microsoft",
+  "Threat Intelligence",
+  "IT Service",
 ] as const;
 
 // Tags derived dynamically from certs data, so no hardcoded taxonomy needed

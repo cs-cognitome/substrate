@@ -13,6 +13,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "AI Security Research & Engineering",
@@ -31,6 +32,7 @@ export default function RootLayout({
         <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8">
           {children}
         </main>
+        <Footer />
       </body>
     </html>
   );

@@ -2,7 +2,6 @@ import React from 'react';
 import Link from 'next/link';
 import { Calendar, ArrowRight, FileText } from 'lucide-react';
 import { PostMetadata } from '@/utils/getPosts';
-import clsx from 'clsx';
 import Image from 'next/image';
 
 export default function ResearchCard({ post }: { post: PostMetadata }) {

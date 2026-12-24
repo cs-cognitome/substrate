@@ -1,12 +1,46 @@
 [
   {
+    "id": "claude-code-101",
+    "name": "Claude Code 101",
+    "issuer": "Anthropic",
+    "date": "2026",
+    "description": "Introductory course on working with Claude Code.",
+    "tags": [
+      "AI"
+    ]
+  },
+  {
+    "id": "claude-101",
+    "name": "Claude 101",
+    "issuer": "Anthropic",
+    "date": "2026",
+    "description": "Introductory course on working with Claude.",
+    "tags": [
+      "AI"
+    ]
+  },
+  {
+    "id": "sc-900",
+    "name": "Microsoft Certified: Security, Compliance, and Identity Fundamentals",
+    "issuer": "Microsoft",
+    "date": "2026",
+    "description": "Fundamentals of security, compliance and identity across Microsoft cloud services.",
+    "tags": [
+      "Microsoft",
+      "Cloud",
+      "Defensive"
+    ]
+  },
+  {
     "id": "cbt-lvl1",
     "name": "Certified Blue Team Level 1",
     "issuer": "Security Blue Team",
     "date": "2025-06-08",
     "description": "Comprehensive training in defensive security operations, threat detection, incident response, and log analysis in enterprise environments.",
     "badge": "/badges/BlueTeam-lvl-1.png",
-    "tags": ["Defensive"]
+    "tags": [
+      "Defensive"
+    ]
   },
   {
     "id": "aws-clf-c02",
@@ -15,16 +49,21 @@
     "date": "2025-02-15",
     "description": "Foundational understanding of AWS Cloud concepts, core services, security, architecture, pricing, and support.",
     "badge": "/badges/AWS-practitioner.png",
-    "tags": ["AWS", "Cloud"]
+    "tags": [
+      "AWS",
+      "Cloud"
+    ]
   },
   {
-    "id": "comptia-sec-plus",
-    "name": "CompTIA Security+",
-    "issuer": "CompTIA",
-    "date": "2024-06-17",
-    "description": "Vendor-neutral certification validating core security skills across threats, vulnerabilities, cryptography, identity management, and risk mitigation.",
-    "badge": "/badges/ComptiaSecurity+.png",
-    "tags": ["Defensive"]
+    "id": "arcx-cti-101",
+    "name": "Cyber Threat Intelligence 101",
+    "issuer": "arcX",
+    "date": "2025",
+    "description": "Introductory training in cyber threat intelligence.",
+    "tags": [
+      "Threat Intelligence",
+      "Defensive"
+    ]
   },
   {
     "id": "az-900",
@@ -33,7 +72,30 @@
     "date": "2024-10-27",
     "description": "Validation of foundational knowledge of cloud services and how those services are provided with Microsoft Azure.",
     "badge": "/badges/microsoft-certified-fundamentals-badge.svg",
-    "tags": ["Azure", "Microsoft", "Cloud"]
+    "tags": [
+      "Azure",
+      "Microsoft",
+      "Cloud"
+    ]
+  },
+  {
+    "id": "comptia-sec-plus",
+    "name": "CompTIA Security+",
+    "issuer": "CompTIA",
+    "date": "2024-06-17",
+    "description": "Vendor-neutral certification validating core security skills across threats, vulnerabilities, cryptography, identity management, and risk mitigation.",
+    "badge": "/badges/ComptiaSecurity+.png",
+    "tags": [
+      "Defensive"
+    ]
+  },
+  {
+    "id": "itil-4",
+    "name": "ITIL v4 Foundation",
+    "date": "2023",
+    "description": "Foundation-level certification in IT service management.",
+    "tags": [
+      "IT Service"
+    ]
   }
 ]
-

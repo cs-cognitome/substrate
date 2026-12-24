@@ -10,7 +10,7 @@ import clsx from 'clsx';
 interface Cert {
   id: string;
   name: string;
-  issuer: string;
+  issuer?: string;
   date: string;
   description?: string;
   badge?: string;

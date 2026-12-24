@@ -15,11 +15,6 @@ export default function DecipheringText({ text, speed = 30 }: { text: string; sp
 
     let iteration = 0;
 
-    // Immediately show scrambled text
-    setDisplayText(
-      text.split("").map(() => chars[Math.floor(Math.random() * chars.length)]).join("")
-    );
-
     animationRef.current = setInterval(() => {
       setDisplayText(
         text.split("")

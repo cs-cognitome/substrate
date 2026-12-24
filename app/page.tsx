@@ -31,7 +31,7 @@ export default function Home() {
 
       <div className="w-full max-w-[1300px] mx-auto px-6 z-10 flex flex-col mt-4 lg:mt-12">
         {/* Header - Spans full width, no grid constraints to prevent wrapping */}
-        <h1 className="text-6xl md:text-[6rem] lg:text-[7.5rem] font-bold font-mono tracking-tighter leading-[1] whitespace-nowrap mb-12 lg:mb-16">
+        <h1 className="text-[min(8.8vw,7.5rem)] font-bold font-mono tracking-tighter leading-[1] whitespace-nowrap mb-12 lg:mb-16">
           <div className="text-white">
             &gt;_<DecipheringText text="AI SECURITY &" speed={40} />
           </div>
@@ -53,8 +53,8 @@ export default function Home() {
           </div>
 
           {/* Right: Status and Certs */}
-          <div className="lg:col-span-5 space-y-6 lg:mt-[-14px] pl-16">
-            <div className="text-primary font-mono text-[32px] animate-breathe uppercase tracking-wide leading-tight">
+          <div className="lg:col-span-5 space-y-6 lg:mt-[-14px] pl-3 lg:pl-16">
+            <div className="text-primary font-mono text-2xl sm:text-[32px] animate-breathe uppercase tracking-wide leading-tight">
               <span className="mr-2">&gt;_</span>STATUS: AVAILABLE<br />FOR OPERATIONS
             </div>
 

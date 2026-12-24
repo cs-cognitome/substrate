@@ -1,0 +1,48 @@
+{
+  "summary": "Security analyst and IT support engineer with about three years' experience in a 1,000-user enterprise and an FCA-regulated financial firm. Security+ and Blue Team Level 1 certified. I work with AI agents, Claude Code and local models every day, and I'm studying AI security.",
+  "skills": [
+    { "category": "AI & Automation", "items": ["Claude", "Claude Code", "GPT", "Local models", "Microsoft Copilot", "PowerShell", "Git/GitHub"] },
+    { "category": "AI Security (in training)", "items": ["OWASP LLM Top 10", "Prompt injection"] },
+    { "category": "Detection & Response", "items": ["Microsoft Sentinel", "Splunk", "Wireshark", "tcpdump", "Nmap", "DeepBlueCLI", "Phishing analysis", "Threat hunting", "IR playbooks"] },
+    { "category": "Endpoint, Email & Identity", "items": ["Defender for Endpoint", "Darktrace", "Proofpoint", "Lookout", "Phishing Tackle", "Intune", "NinjaOne", "Apple Business Manager", "Entra ID", "Active Directory", "MFA", "BitLocker"] },
+    { "category": "Vulnerability & Compliance", "items": ["Nessus", "Defender Vulnerability Management", "Patching", "Cyber Essentials", "FCA & GDPR controls"] },
+    { "category": "Forensics", "items": ["Autopsy", "Volatility", "FTK Imager", "CyberChef", "VirusTotal"] },
+    { "category": "Support & Networking", "items": ["1st/2nd line support", "ITIL v4", "Microsoft 365", "Jira", "Knowledge-base writing", "TCP/IP", "DNS", "DHCP", "VPN", "VoIP", "Windows", "macOS", "Linux"] }
+  ],
+  "experience": [
+    {
+      "role": "IT & Security Technician",
+      "organization": "Attivo",
+      "dates": "Nov 2025 – Present",
+      "context": "Financial planning firm, about 200 staff in 9 UK offices",
+      "points": [
+        "Helped prepare the firm for Cyber Essentials, covering endpoints, patching, MFA and access controls",
+        "Hardened laptops and iPhones, and prioritized vulnerability fixes",
+        "Triaged suspicious email, ran phishing simulations and trained the people who clicked",
+        "Built PowerShell scripts with AI tools to remove unapproved software across the laptop fleet",
+        "Resolved 50 to 60 support tickets a week, and ran onboarding and offboarding"
+      ]
+    },
+    {
+      "role": "1st / 2nd Line Application Support + Security Projects",
+      "organization": "Hayley Group",
+      "dates": "May 2023 – Jan 2025",
+      "context": "About 1,000 users",
+      "points": [
+        "Ran Nessus scans that found more than 200 vulnerabilities, with advice on fixing them",
+        "Triaged suspicious email, and stopped more than 50 phishing attempts in 2024",
+        "Helped roll out MFA to about 1,000 users, with guides that cut follow-up helpdesk calls by about 30%",
+        "Reviewed Microsoft 365 permissions, which reduced excess access by about 15%",
+        "Trained more than 150 staff, and reported phishing rose by about 25%",
+        "Resolved 60 to 75 tickets a week and met the SLA on more than 95%"
+      ]
+    }
+  ],
+  "projects": [
+    { "name": "Cloud SOC Lab", "href": "https://github.com/cs-cognitome/azure-SOC-lab", "description": "A honeypot in Azure, monitored with Microsoft Sentinel to detect brute-force attacks." },
+    { "name": "Phishing Playbook", "href": "https://github.com/cs-cognitome/phishing_playbook", "description": "A repeatable process for investigating phishing emails." },
+    { "name": "TryHackMe", "href": "", "description": "SOC and incident response labs, ranked in the top 3%." }
+  ],
+  "education": "IT Management, National Technical University “Kharkiv Polytechnic Institute”, Ukraine",
+  "languages": ["Ukrainian (native)", "English (fluent)", "German (B1)"]
+}
