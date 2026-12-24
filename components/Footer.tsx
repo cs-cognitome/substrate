@@ -1,26 +1,20 @@
 import { site } from "@/utils/site";
 
-const links = [
-  { label: "GitHub", href: site.github },
-  { label: "LinkedIn", href: site.linkedin },
-  { label: "Email", href: site.email && `mailto:${site.email}` },
-];
-
 export default function Footer() {
   return (
-    <footer className="relative border-t border-border print:hidden">
-      <div className="wrap py-8 flex flex-col sm:flex-row gap-4 sm:items-center justify-between font-mono text-sm text-muted">
-        <span>© {new Date().getFullYear()} {site.name || "[Your name]"}</span>
-        <div className="flex gap-8">
-          {links.map((link) =>
-            link.href ? (
-              <a key={link.label} href={link.href} className="py-2 text-foreground hover:text-primary transition-colors">
-                {link.label}
-              </a>
-            ) : (
-              <span key={link.label} className="py-2">[{link.label}]</span>
-            )
-          )}
+    <footer className="footer-lines bg-blue text-white print:hidden">
+      <div className="wrap pt-20 pb-10 md:pt-32">
+        {site.email && (
+          <a href={`mailto:${site.email}`} className="font-wide block text-[clamp(0.85rem,4.5vw,4.5rem)] leading-tight underline decoration-2 md:decoration-4 underline-offset-[0.18em] hover:no-underline">
+            {site.email}
+          </a>
+        )}
+        <div className="mt-16 md:mt-28 flex flex-wrap items-center justify-between gap-x-10 gap-y-4 text-lg">
+          <span>© {new Date().getFullYear()} {site.name}</span>
+          <div className="flex gap-8">
+            {site.github && <a href={site.github} className="py-2 hover:underline underline-offset-4">GitHub</a>}
+            {site.linkedin && <a href={site.linkedin} className="py-2 hover:underline underline-offset-4">LinkedIn</a>}
+          </div>
         </div>
       </div>
     </footer>

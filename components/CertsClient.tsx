@@ -1,9 +1,22 @@
 "use client";
 
 import React, { useState, useMemo } from 'react';
-import CertFilters from './CertFilters';
-import PageHeader from './PageHeader';
+import Filters from './Filters';
+import Rosette from './Rosette';
+import LineArt from './LineArt';
 import Image from 'next/image';
+
+const CERT_TAXONOMY = [
+  'AI',
+  'Defensive',
+  'Offensive',
+  'AWS',
+  'Cloud',
+  'Azure',
+  'Microsoft',
+  'Threat Intelligence',
+  'IT Service',
+];
 
 interface Cert {
   id: string;
@@ -52,62 +65,49 @@ export default function CertsClient({ certs }: { certs: Cert[] }) {
   const years = [...new Set(filteredCerts.map((cert) => cert.date.slice(0, 4)))];
 
   return (
-    <div className="wrap pb-24">
-      <PageHeader title="certs" />
-
-      <div className="grid lg:grid-cols-[17rem_1fr] gap-x-16 gap-y-12 items-start">
-        <div className="lg:sticky lg:top-28 space-y-8">
-          <div className="space-y-3 text-lg leading-relaxed">
-            <p className="text-foreground">Beyond the badges: a diligent and constant expansion of my tech-toolkit.</p>
-            <p className="text-muted">
-              A synthesis of practical skill and architectural knowledge — the foundation for building, securing, and scaling resilient systems.
-            </p>
-          </div>
-          <CertFilters
-            activeTags={activeTags}
-            onToggleTag={toggleTag}
-            tagCounts={tagCounts}
-            onClear={() => setActiveTags([])}
-          />
-        </div>
-
-        <div>
-          <p aria-live="polite" className="pb-4 font-mono text-sm text-muted">
-            SHOWING <span className="text-primary">{filteredCerts.length}</span> CERT{filteredCerts.length !== 1 && "S"}
-          </p>
-          {years.map((year) => (
-            <section key={year} className="border-t border-border pt-6 pb-14">
-              <h2 className="font-display font-black text-6xl md:text-8xl leading-none text-primary">{year}</h2>
-              <div className="mt-8 grid xl:grid-cols-2 gap-x-12 gap-y-10">
-                {filteredCerts.filter((cert) => cert.date.startsWith(year)).map((cert) => (
-                  <article key={cert.id} className="grid grid-cols-[5.5rem_1fr] sm:grid-cols-[7rem_1fr] gap-5 sm:gap-6 items-start">
+    <>
+      <LineArt rows={["Certs"]} pattern="rosette" className="page-art" />
+      <div className="wrap pt-16 md:pt-24 pb-28 md:pb-40">
+        <p className="max-w-4xl font-wide text-[clamp(1.5rem,3vw,2.75rem)] leading-tight text-balance">
+          Beyond the badges: a diligent and constant expansion of my tech-toolkit.
+        </p>
+        <p className="mt-4 mb-12 max-w-3xl text-xl leading-relaxed text-muted">
+          A synthesis of practical skill and architectural knowledge — the foundation for building, securing, and scaling resilient systems.
+        </p>
+        <Filters
+          label="Filter certifications by tag"
+          tags={CERT_TAXONOMY}
+          activeTags={activeTags}
+          onToggleTag={toggleTag}
+          tagCounts={tagCounts}
+          onClear={() => setActiveTags([])}
+        />
+        <p aria-live="polite" className="mt-16 pb-4 text-lg">
+          {filteredCerts.length} {filteredCerts.length === 1 ? "certification" : "certifications"}
+        </p>
+        {years.map((year) => (
+          <section key={year} className="grid lg:grid-cols-[16rem_1fr] gap-x-10 gap-y-10 border-t-2 border-ink py-10 md:py-14">
+            <h2 className="font-wide text-5xl md:text-6xl leading-none">{year}</h2>
+            <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-x-12 gap-y-14">
+              {filteredCerts.filter((cert) => cert.date.startsWith(year)).map((cert) => (
+                <article key={cert.id}>
+                  <div className="size-40">
                     {cert.badge ? (
-                      <Image src={cert.badge} alt="" width={112} height={112} className="w-full aspect-square object-contain" />
+                      <Image src={cert.badge} alt="" width={160} height={160} className="size-full object-contain object-left" />
                     ) : (
-                      <div aria-hidden="true" className="aspect-square grid place-content-center border border-primary/50 bg-surface font-display font-black text-xl sm:text-2xl leading-none text-center text-primary whitespace-pre-line">
-                        {cert.mark}
-                      </div>
+                      <Rosette seed={cert.id} mark={cert.mark} />
                     )}
-                    <div>
-                      <h3 className="text-xl font-bold tracking-tight leading-tight text-foreground">{cert.name}</h3>
-                      {cert.date.length > 4 && <p className="mt-1 font-mono text-sm text-primary">{cert.date}</p>}
-                      {cert.description && <p className="mt-2 leading-relaxed text-muted">{cert.description}</p>}
-                      <p className="mt-3 flex flex-wrap gap-x-4 font-mono text-sm">
-                        {cert.tags?.map((tag) => (
-                          <span key={tag} className={activeTags.includes(tag) ? "text-primary" : "text-dim"}>#{tag}</span>
-                        ))}
-                      </p>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </section>
-          ))}
-          {filteredCerts.length === 0 && (
-            <p className="py-20 font-mono text-muted border-t border-border">NO CERTS MATCH THE SPECIFIED VECTORS.</p>
-          )}
-        </div>
+                  </div>
+                  <h3 className="mt-6 text-2xl font-bold leading-tight text-balance">{cert.name}</h3>
+                  {cert.date.length > 4 && <p className="mt-2 text-muted">{cert.date}</p>}
+                  {cert.description && <p className="mt-3 text-lg leading-relaxed text-muted">{cert.description}</p>}
+                </article>
+              ))}
+            </div>
+          </section>
+        ))}
+        {filteredCerts.length === 0 && <p className="border-t-2 border-ink py-16 text-xl text-muted">No certifications have this tag yet.</p>}
       </div>
-    </div>
+    </>
   );
 }

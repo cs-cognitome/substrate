@@ -26,17 +26,20 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   }
 
   return (
-    <article className="wrap pb-24">
-      <header className="relative pt-10 pb-10 md:pt-16 md:pb-14">
-        <div aria-hidden="true" className="horizon absolute inset-y-0 left-1/2 w-screen -translate-x-1/2 -z-10" />
-        <Link href="/research" className="inline-flex items-center gap-2 py-2 text-primary font-mono text-sm hover:text-foreground transition-colors group">
-          <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" /> RETURN_TO_LOGS
-        </Link>
-        <h1 className="mt-10 max-w-5xl text-4xl md:text-7xl font-bold tracking-tight leading-[1.02] text-balance text-foreground">{post.data.title}</h1>
-        <time className="block mt-6 font-mono text-primary">{post.data.date}</time>
+    <article className="pb-28 md:pb-40">
+      <header className="post-lines border-b-2 border-ink">
+        <div className="wrap py-10 md:py-16">
+          <Link href="/research" className="inline-flex items-center gap-2 py-2 text-lg hover:text-blue transition-colors">
+            <ArrowLeft size={20} /> All posts
+          </Link>
+          <h1 className="mt-12 md:mt-20 max-w-6xl font-wide text-[clamp(2.25rem,6.5vw,6rem)] leading-[1.02] text-balance">{post.data.title}</h1>
+          <time className="block mt-8 text-xl">{post.data.date}</time>
+        </div>
       </header>
-      <div className="prose-log">
-        <ReactMarkdown>{post.content}</ReactMarkdown>
+      <div className="wrap pt-14 md:pt-20">
+        <div className="prose-post">
+          <ReactMarkdown>{post.content}</ReactMarkdown>
+        </div>
       </div>
     </article>
   );

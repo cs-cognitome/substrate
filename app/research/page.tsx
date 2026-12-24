@@ -2,7 +2,7 @@ import { getPostMetadata } from "@/utils/getPosts";
 import ResearchClient from "@/components/ResearchClient";
 
 export const metadata = {
-  title: "Research Logs",
+  title: "Blog",
   description: "Public disclosures, vulnerability research, and technical write-ups.",
 };
 

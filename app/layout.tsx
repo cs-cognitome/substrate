@@ -1,21 +1,17 @@
 import type { Metadata } from "next";
-import { Doto, Inter, JetBrains_Mono } from "next/font/google";
+import { Archivo, Archivo_Black } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
+  axes: ["wdth"],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+const archivoBlack = Archivo_Black({
+  variable: "--font-archivo-black",
   subsets: ["latin"],
-});
-
-const doto = Doto({
-  variable: "--font-doto",
-  subsets: ["latin"],
-  weight: "900",
+  weight: "400",
 });
 
 import Navbar from "@/components/Navbar";
@@ -33,8 +29,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`dark ${inter.variable} ${jetbrainsMono.variable} ${doto.variable}`}>
-      <body className="bg-background text-foreground font-sans antialiased min-h-screen flex flex-col">
+    <html lang="en" className={`${archivo.variable} ${archivoBlack.variable}`}>
+      <body className="bg-white text-ink font-sans antialiased min-h-screen flex flex-col">
         <Navbar />
         <main className="flex-1 w-full">
           {children}

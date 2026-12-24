@@ -2,9 +2,18 @@
 
 import React, { useState, useMemo } from 'react';
 import { PostMetadata } from '@/utils/getPosts';
-import ResearchFilters, { TAXONOMY } from './ResearchFilters';
+import Filters from './Filters';
 import ResearchCard from './ResearchCard';
-import PageHeader from './PageHeader';
+import LineArt from './LineArt';
+
+const TAXONOMY = [
+  'Random Thoughts Out Loud',
+  'GenAI & LLMs',
+  'AI Ethics',
+  'Drones',
+  'Privacy & Anonymity',
+  'Studying Notes',
+];
 
 export default function ResearchClient({ posts }: { posts: PostMetadata[] }) {
   const [activeTags, setActiveTags] = useState<string[]>([]);
@@ -44,35 +53,26 @@ export default function ResearchClient({ posts }: { posts: PostMetadata[] }) {
   };
 
   return (
-    <div className="wrap pb-24">
-      <PageHeader title="research_logs" />
-
-      <div className="grid lg:grid-cols-[17rem_1fr] gap-x-16 gap-y-12 items-start">
-        <div className="lg:sticky lg:top-28 space-y-8">
-          <div className="space-y-3 text-lg leading-relaxed">
-            <p className="text-foreground">Mapping the inevitable entropy of &apos;secure&apos; systems.</p>
-            <p className="text-muted">No warranties provided for the curious. Just some write-ups.</p>
-          </div>
-          <ResearchFilters
-            activeTags={activeTags}
-            onToggleTag={toggleTag}
-            tagCounts={tagCounts}
-            onClear={() => setActiveTags([])}
-          />
-        </div>
-
-        <div>
-          <p aria-live="polite" className="border-b border-border pb-4 font-mono text-sm text-muted">
-            SHOWING <span className="text-primary">{filteredPosts.length}</span> LOG{filteredPosts.length !== 1 && "S"}
-          </p>
-          {filteredPosts.map((post) => (
-            <ResearchCard key={post.slug} post={post} />
-          ))}
-          {filteredPosts.length === 0 && (
-            <p className="py-20 font-mono text-muted">NO LOGS MATCH THE SPECIFIED VECTORS.</p>
-          )}
-        </div>
+    <>
+      <LineArt rows={["Blog"]} pattern="diagonal" className="page-art" />
+      <div className="wrap pt-16 md:pt-24 pb-28 md:pb-40">
+        <p className="max-w-4xl font-wide text-[clamp(1.5rem,3vw,2.75rem)] leading-tight text-balance">
+          Mapping the inevitable entropy of &apos;secure&apos; systems.
+        </p>
+        <p className="mt-4 mb-12 text-xl text-muted">No warranties provided for the curious. Just some write-ups.</p>
+        <Filters
+          label="Filter posts by topic"
+          tags={TAXONOMY}
+          activeTags={activeTags}
+          onToggleTag={toggleTag}
+          tagCounts={tagCounts}
+          onClear={() => setActiveTags([])}
+        />
+        <p aria-live="polite" className="mt-16 pb-4 border-b-2 border-ink text-lg">
+          {filteredPosts.length} {filteredPosts.length === 1 ? "post" : "posts"}
+        </p>
+        {filteredPosts.map((post) => <ResearchCard key={post.slug} post={post} />)}
       </div>
-    </div>
+    </>
   );
 }
